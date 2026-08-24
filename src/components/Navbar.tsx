@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company, nav } from "@/data/site";
-import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -24,19 +23,15 @@ export function Navbar() {
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => (
-            <NavLink
+            <Link
               key={item.href}
               to={item.href}
-              end={item.href === "/"}
-              className={({ isActive }) =>
-                cn(
-                  "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
-                  isActive && "text-primary",
-                )
-              }
+              activeOptions={{ exact: item.href === "/" }}
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              activeProps={{ className: "text-primary" }}
             >
               {item.label}
-            </NavLink>
+            </Link>
           ))}
           <Button asChild size="sm" className="ml-2">
             <Link to="/contact">Get in touch</Link>
@@ -64,20 +59,16 @@ export function Navbar() {
             className="container flex flex-col py-3"
           >
             {nav.map((item) => (
-              <NavLink
+              <Link
                 key={item.href}
                 to={item.href}
-                end={item.href === "/"}
+                activeOptions={{ exact: item.href === "/" }}
                 onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  cn(
-                    "rounded-md px-3 py-3 text-sm font-medium text-muted-foreground",
-                    isActive && "text-primary",
-                  )
-                }
+                className="rounded-md px-3 py-3 text-sm font-medium text-muted-foreground"
+                activeProps={{ className: "text-primary" }}
               >
                 {item.label}
-              </NavLink>
+              </Link>
             ))}
           </nav>
         </div>
