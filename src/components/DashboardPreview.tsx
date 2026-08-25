@@ -394,7 +394,19 @@ function DashboardCharts({ dashboard }: { dashboard: ShowcaseDashboard }) {
     );
   }
 
+  if (dashboard.id === "stocks") {
+    return (
+      <>
+        <PriceLines />
+        <SmaChart />
+        <BollingerChart />
+        <FrontierChart />
+      </>
+    );
+  }
+
   const salesBars = [8, 18, 32, 48, 62, 70, 54, 36, 22, 16, 12, 9, 7, 5, 4, 3, 3, 2];
+
   const cogsBars = [6, 14, 28, 44, 58, 66, 50, 34, 24, 18, 13, 10, 8, 6, 5, 4, 3, 2];
   return (
     <>
