@@ -446,7 +446,16 @@ export const featuredProjects = [
     cta: "Open live dashboard",
   },
   {
+    title: "Stock Analysis Dashboard",
+    kind: "Streamlit",
+    description:
+      "Technicals and an inverse-volatility book on AAPL, MSFT, GOOGL, NVDA, and TSLA, plus a Monte Carlo stress test. Open the live app, or see the preview on the Dashboard tab.",
+    href: links.stockDashboard,
+    cta: "Open live dashboard",
+  },
+  {
     title: "my_twin",
+
     kind: "Agent space",
     description:
       "A Hugging Face Space for agent-style interaction. A public example of the kind of agentic work Pandagentic builds and iterates on.",
