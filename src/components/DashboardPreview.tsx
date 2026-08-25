@@ -447,7 +447,8 @@ function DashboardVisual({ dashboard }: { dashboard: ShowcaseDashboard }) {
           ))}
         </div>
 
-        <div className="mt-4 flex gap-4 border-b border-slate-200 text-[11px]">
+        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-b border-slate-200 text-[11px]">
+
           {dashboard.tabs.map((tab, index) => (
             <span
               key={tab}
