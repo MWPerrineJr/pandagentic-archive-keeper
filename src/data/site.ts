@@ -70,7 +70,10 @@ export const links = {
   churnDashboardSource: "https://github.com/MWPerrineJr/completed-projects/tree/main/ChurnAnalysis",
   fraudDashboard: "https://mwperrinejr-completed-projects-frauddetectionapp-raaknk.streamlit.app/",
   fraudDashboardSource: "https://github.com/MWPerrineJr/completed-projects/tree/main/FraudDetection",
+  stockDashboard: "https://completed-projects-d4kxlppp8zwtqry6lpaa8h.streamlit.app/",
+  stockDashboardSource: "https://github.com/MWPerrineJr/completed-projects/tree/main/StockAnalysis",
 };
+
 
 export const dashboards = [
   {
