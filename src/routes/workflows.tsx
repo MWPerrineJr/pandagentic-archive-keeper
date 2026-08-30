@@ -73,15 +73,8 @@ function Workflows() {
                 <CardTitle className="mt-2 text-xl">{workflow.title}</CardTitle>
                 <CardDescription className="text-base leading-relaxed">{workflow.description}</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent>
                 <NodePath nodes={workflow.nodes} />
-                {"href" in workflow && workflow.href ? (
-                  <Button asChild>
-                    <a href={workflow.href} target="_blank" rel="noreferrer">
-                      Open translation form <ExternalLink />
-                    </a>
-                  </Button>
-                ) : null}
               </CardContent>
             </Card>
           </li>
