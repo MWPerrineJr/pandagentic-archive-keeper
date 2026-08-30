@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { workflows } from "@/data/site";
@@ -73,15 +73,8 @@ function Workflows() {
                 <CardTitle className="mt-2 text-xl">{workflow.title}</CardTitle>
                 <CardDescription className="text-base leading-relaxed">{workflow.description}</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent>
                 <NodePath nodes={workflow.nodes} />
-                {"href" in workflow && workflow.href ? (
-                  <Button asChild>
-                    <a href={workflow.href} target="_blank" rel="noreferrer">
-                      Open translation form <ExternalLink />
-                    </a>
-                  </Button>
-                ) : null}
               </CardContent>
             </Card>
           </li>
