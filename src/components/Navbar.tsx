@@ -27,7 +27,7 @@ export function Navbar() {
               key={item.href}
               to={item.href}
               activeOptions={{ exact: item.href === "/" }}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="rounded-md px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               activeProps={{ className: "text-primary" }}
             >
               {item.label}
