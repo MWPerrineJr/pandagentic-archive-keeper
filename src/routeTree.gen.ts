@@ -16,6 +16,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as MissionRouteImport } from './routes/mission'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as RagRouteImport } from './routes/rag'
 import { Route as SaasRouteImport } from './routes/saas'
 import { Route as WorkflowsRouteImport } from './routes/workflows'
 
@@ -54,6 +55,11 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RagRoute = RagRouteImport.update({
+  id: '/rag',
+  path: '/rag',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SaasRoute = SaasRouteImport.update({
   id: '/saas',
   path: '/saas',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/experience': typeof ExperienceRoute
   '/mission': typeof MissionRoute
   '/projects': typeof ProjectsRoute
+  '/rag': typeof RagRoute
   '/saas': typeof SaasRoute
   '/workflows': typeof WorkflowsRoute
 }
@@ -84,6 +91,7 @@ export interface FileRoutesByTo {
   '/experience': typeof ExperienceRoute
   '/mission': typeof MissionRoute
   '/projects': typeof ProjectsRoute
+  '/rag': typeof RagRoute
   '/saas': typeof SaasRoute
   '/workflows': typeof WorkflowsRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesById {
   '/experience': typeof ExperienceRoute
   '/mission': typeof MissionRoute
   '/projects': typeof ProjectsRoute
+  '/rag': typeof RagRoute
   '/saas': typeof SaasRoute
   '/workflows': typeof WorkflowsRoute
 }
@@ -109,6 +118,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/mission'
     | '/projects'
+    | '/rag'
     | '/saas'
     | '/workflows'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/mission'
     | '/projects'
+    | '/rag'
     | '/saas'
     | '/workflows'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/mission'
     | '/projects'
+    | '/rag'
     | '/saas'
     | '/workflows'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,7 @@ export interface RootRouteChildren {
   ExperienceRoute: typeof ExperienceRoute
   MissionRoute: typeof MissionRoute
   ProjectsRoute: typeof ProjectsRoute
+  RagRoute: typeof RagRoute
   SaasRoute: typeof SaasRoute
   WorkflowsRoute: typeof WorkflowsRoute
 }
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rag': {
+      id: '/rag'
+      path: '/rag'
+      fullPath: '/rag'
+      preLoaderRoute: typeof RagRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/saas': {
       id: '/saas'
       path: '/saas'
@@ -223,6 +243,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExperienceRoute: ExperienceRoute,
   MissionRoute: MissionRoute,
   ProjectsRoute: ProjectsRoute,
+  RagRoute: RagRoute,
   SaasRoute: SaasRoute,
   WorkflowsRoute: WorkflowsRoute,
 }
