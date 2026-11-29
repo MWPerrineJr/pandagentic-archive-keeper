@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep Contact intake validation and immutable request-attempt construction in a browser-safe helper, with Turnstile loaded only by the enabled Contact form; this prevents disabled previews from making intake or challenge requests and preserves retries exactly.
