@@ -25,12 +25,13 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [country, setCountry] = useState("");
   const [message, setMessage] = useState("");
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const subject = encodeURIComponent(`Pandagentic inquiry from ${name}`);
-    const body = encodeURIComponent(`From: ${name} <${email}>\n\n${message}`);
+    const body = encodeURIComponent(`From: ${name} <${email}>\nCompany country: ${country}\n\n${message}`);
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
   }
 
@@ -75,6 +76,21 @@ function ContactPage() {
                   onChange={(event) => setEmail(event.target.value)}
                   autoComplete="email"
                 />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="country">Company country</Label>
+                <select
+                  id="country"
+                  name="country"
+                  required
+                  value={country}
+                  onChange={(event) => setCountry(event.target.value)}
+                  className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+                >
+                  <option value="">Select a country</option>
+                  <option value="United States">United States</option>
+                  <option value="Other / not listed">Other / not listed</option>
+                </select>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="message">Message</Label>
