@@ -66,9 +66,17 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border/50 py-4">
-        <p className="container text-xs text-muted-foreground">
-          © {new Date().getFullYear()} {company.name}. All rights reserved.
-        </p>
+        <div className="container flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+          <p>
+            © {new Date().getFullYear()} {company.name}. All rights reserved.
+          </p>
+          <Link
+            className="text-sm font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
+            to="/legal"
+          >
+            Terms &amp; Privacy
+          </Link>
+        </div>
       </div>
     </footer>
   );

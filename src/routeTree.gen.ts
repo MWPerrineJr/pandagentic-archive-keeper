@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ExperienceRouteImport } from './routes/experience'
+import { Route as LegalRouteImport } from './routes/legal'
 import { Route as MissionRouteImport } from './routes/mission'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as RagRouteImport } from './routes/rag'
@@ -43,6 +44,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const ExperienceRoute = ExperienceRouteImport.update({
   id: '/experience',
   path: '/experience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalRoute = LegalRouteImport.update({
+  id: '/legal',
+  path: '/legal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MissionRoute = MissionRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/experience': typeof ExperienceRoute
+  '/legal': typeof LegalRoute
   '/mission': typeof MissionRoute
   '/projects': typeof ProjectsRoute
   '/rag': typeof RagRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/experience': typeof ExperienceRoute
+  '/legal': typeof LegalRoute
   '/mission': typeof MissionRoute
   '/projects': typeof ProjectsRoute
   '/rag': typeof RagRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/experience': typeof ExperienceRoute
+  '/legal': typeof LegalRoute
   '/mission': typeof MissionRoute
   '/projects': typeof ProjectsRoute
   '/rag': typeof RagRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dashboard'
     | '/experience'
+    | '/legal'
     | '/mission'
     | '/projects'
     | '/rag'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dashboard'
     | '/experience'
+    | '/legal'
     | '/mission'
     | '/projects'
     | '/rag'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/dashboard'
     | '/experience'
+    | '/legal'
     | '/mission'
     | '/projects'
     | '/rag'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
   ExperienceRoute: typeof ExperienceRoute
+  LegalRoute: typeof LegalRoute
   MissionRoute: typeof MissionRoute
   ProjectsRoute: typeof ProjectsRoute
   RagRoute: typeof RagRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/experience'
       fullPath: '/experience'
       preLoaderRoute: typeof ExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal': {
+      id: '/legal'
+      path: '/legal'
+      fullPath: '/legal'
+      preLoaderRoute: typeof LegalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mission': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
   ExperienceRoute: ExperienceRoute,
+  LegalRoute: LegalRoute,
   MissionRoute: MissionRoute,
   ProjectsRoute: ProjectsRoute,
   RagRoute: RagRoute,
