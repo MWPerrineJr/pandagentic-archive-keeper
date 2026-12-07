@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { type FormEvent, useRef, useState } from "react";
 import { ExternalLink, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -313,6 +313,19 @@ function ContactPage() {
                 <Mail />{" "}
                 {busy ? "Sending…" : locked && !received ? "Retry request" : "Send request"}
               </Button>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                We keep your request private and never sell your data. By sending it, you
+                acknowledge our{" "}
+                <Link
+                  className="text-primary underline underline-offset-4"
+                  to="/legal"
+                  target="_blank"
+                  aria-label="terms, privacy, and data protection notice (opens in a new tab)"
+                >
+                  terms, privacy, and data protection notice
+                </Link>
+                . Please leave out sensitive information.
+              </p>
             </form>
           </CardContent>
         </Card>
