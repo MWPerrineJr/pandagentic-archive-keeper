@@ -2,6 +2,9 @@
 import { contactSchema, intakeRequest, isReceipt, type IntakeAttempt } from "./contact-intake";
 
 export const previewHost = "id-preview--d5965623-a88c-4688-bf34-431959c88df5.lovable.app";
+export const editorPreviewHost = "d5965623-a88c-4688-bf34-431959c88df5.lovableproject.com";
+// Exact matches only: no suffix or wildcard matching.
+const allowedHosts: readonly string[] = [previewHost, editorPreviewHost];
 export const previewIntakeUrl =
   "https://mbkqwrtplmmsmkypfnvy.supabase.co/functions/v1/qualification-website-intake";
 export type RequestKind = "initial" | "replay" | "conflict";
@@ -13,7 +16,7 @@ export type TestResult = {
 };
 
 export function allowedHost(hostname: string): boolean {
-  return hostname === previewHost;
+  return allowedHosts.includes(hostname);
 }
 
 export function newRun(): TestRun {

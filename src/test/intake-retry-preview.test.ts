@@ -3,13 +3,16 @@ import assert from "node:assert/strict";
 import {
   allowedHost,
   previewHost,
+  editorPreviewHost,
   newRun,
   testRequest,
   classify,
 } from "../lib/intake-retry-preview";
 
-test("only the exact approved preview hostname is allowed", () => {
+test("only the two exact approved preview hostnames are allowed", () => {
   assert.equal(allowedHost(previewHost), true);
+  assert.equal(allowedHost(editorPreviewHost), true);
+  assert.equal(editorPreviewHost, "d5965623-a88c-4688-bf34-431959c88df5.lovableproject.com");
   for (const host of [
     "localhost",
     "pandagentic.ai",
@@ -17,6 +20,14 @@ test("only the exact approved preview hostname is allowed", () => {
     "pandagentic-archive-keeper.lovable.app",
     `evil.${previewHost}`,
     `${previewHost}.evil.invalid`,
+    `evil.${editorPreviewHost}`,
+    `${editorPreviewHost}.evil.invalid`,
+    "lovableproject.com",
+    "other.lovableproject.com",
+    "id-preview--d5965623-a88c-4688-bf34-431959c88df5.lovableproject.com",
+    "d5965623-a88c-4688-bf34-431959c88df5.lovable.app",
+    editorPreviewHost.toUpperCase() + ".",
+    "",
   ])
     assert.equal(allowedHost(host), false);
 });
