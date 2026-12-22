@@ -20,6 +20,7 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as RagRouteImport } from './routes/rag'
 import { Route as SaasRouteImport } from './routes/saas'
 import { Route as WorkflowsRouteImport } from './routes/workflows'
+import { Route as Char91__previewChar93IntakeRetryRouteImport } from './routes/[__preview].intake-retry'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,12 @@ const WorkflowsRoute = WorkflowsRouteImport.update({
   path: '/workflows',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91__previewChar93IntakeRetryRoute =
+  Char91__previewChar93IntakeRetryRouteImport.update({
+    id: '/__preview/intake-retry',
+    path: '/__preview/intake-retry',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/rag': typeof RagRoute
   '/saas': typeof SaasRoute
   '/workflows': typeof WorkflowsRoute
+  '/__preview/intake-retry': typeof Char91__previewChar93IntakeRetryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +110,7 @@ export interface FileRoutesByTo {
   '/rag': typeof RagRoute
   '/saas': typeof SaasRoute
   '/workflows': typeof WorkflowsRoute
+  '/__preview/intake-retry': typeof Char91__previewChar93IntakeRetryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +125,7 @@ export interface FileRoutesById {
   '/rag': typeof RagRoute
   '/saas': typeof SaasRoute
   '/workflows': typeof WorkflowsRoute
+  '/__preview/intake-retry': typeof Char91__previewChar93IntakeRetryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/rag'
     | '/saas'
     | '/workflows'
+    | '/__preview/intake-retry'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/rag'
     | '/saas'
     | '/workflows'
+    | '/__preview/intake-retry'
   id:
     | '__root__'
     | '/'
@@ -157,6 +169,7 @@ export interface FileRouteTypes {
     | '/rag'
     | '/saas'
     | '/workflows'
+    | '/__preview/intake-retry'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +184,7 @@ export interface RootRouteChildren {
   RagRoute: typeof RagRoute
   SaasRoute: typeof SaasRoute
   WorkflowsRoute: typeof WorkflowsRoute
+  Char91__previewChar93IntakeRetryRoute: typeof Char91__previewChar93IntakeRetryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +266,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkflowsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/__preview/intake-retry': {
+      id: '/__preview/intake-retry'
+      path: '/__preview/intake-retry'
+      fullPath: '/__preview/intake-retry'
+      preLoaderRoute: typeof Char91__previewChar93IntakeRetryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +288,7 @@ const rootRouteChildren: RootRouteChildren = {
   RagRoute: RagRoute,
   SaasRoute: SaasRoute,
   WorkflowsRoute: WorkflowsRoute,
+  Char91__previewChar93IntakeRetryRoute: Char91__previewChar93IntakeRetryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
