@@ -59,7 +59,6 @@ export const nav = [
   { label: "RAG", href: "/rag" },
   { label: "Workflows", href: "/workflows" },
   { label: "SaaS", href: "/saas" },
-  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const links = {
