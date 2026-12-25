@@ -81,7 +81,7 @@ export function AssistantWidget() {
         : {
             role: "assistant" as const,
             content: failureMessage(result.reason),
-            sources: [{ label: "Email Michael", href: `mailto:${CONTACT_EMAIL}`, external: false }],
+            sources: [{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, external: false }],
           };
       setMessages((current) =>
         [...current, { ...assistantMessage, id: nextMessageId.current++ }].slice(-10),
@@ -91,7 +91,7 @@ export function AssistantWidget() {
         id: nextMessageId.current++,
         role: "assistant",
         content: failureMessage("unavailable"),
-        sources: [{ label: "Email Michael", href: `mailto:${CONTACT_EMAIL}`, external: false }],
+        sources: [{ label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, external: false }],
       };
       setMessages((current) => [...current, fallbackMessage].slice(-10));
     } finally {
@@ -237,7 +237,7 @@ export function AssistantWidget() {
                 className="inline-flex shrink-0 items-center gap-1 text-primary hover:underline"
                 href={`mailto:${CONTACT_EMAIL}`}
               >
-                <Mail className="h-3 w-3" /> Email Michael
+                <Mail className="h-3 w-3" /> {CONTACT_EMAIL}
               </a>
             </div>
           </div>

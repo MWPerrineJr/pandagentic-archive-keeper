@@ -167,7 +167,7 @@ export function chatbotSourcesForMessage(message: string): ChatbotSource[] {
   if (/\b(contact|email|reach out|talk with)\b/u.test(query)) {
     return [
       { label: "Contact", href: "/contact", external: false },
-      { label: "Email Michael", href: `mailto:${CONTACT_EMAIL}`, external: false },
+      { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, external: false },
     ];
   }
 
