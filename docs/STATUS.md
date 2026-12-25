@@ -29,11 +29,12 @@ Keep actual environment files local and do not add them to commits.
 
 ## In progress
 
-The `adopt-ai-native-sdlc` branch has the adapted structure and passes the full
-check command. Thirteen unit tests pass; lint reports six existing fast-refresh
-warnings and no errors. `.env` and `.env.development` are untracked while their
-local copies remain in place. Pre-commit installation and CI have not yet been
-verified.
+The `rebuild-site-chatbot` branch now has a first-party OpenAI chatbot, a
+source-linked profile reference, and an email handoff. Configure
+`OPENAI_API_KEY` as a server-side production secret before live answers work.
+The `adopt-ai-native-sdlc` branch previously passed the full check command; its
+six fast-refresh lint warnings were pre-existing. Local environment files stay
+untracked.
 
 ## Ideas for later
 
