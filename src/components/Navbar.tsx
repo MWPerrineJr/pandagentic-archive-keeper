@@ -70,6 +70,11 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
+            <Button asChild size="sm" className="mt-2 w-full">
+              <Link to="/contact" onClick={() => setOpen(false)}>
+                Get in touch
+              </Link>
+            </Button>
           </nav>
         </div>
       )}
