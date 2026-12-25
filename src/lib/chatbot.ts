@@ -63,6 +63,10 @@ export function extractChatbotOutput(payload: unknown): string | null {
   return text || null;
 }
 
+export function removeGeneratedEmailAddresses(text: string): string {
+  return text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/giu, "the email link below");
+}
+
 export function consumeChatbotRateLimit(
   entries: Map<string, ChatbotRateLimitEntry>,
   identifier: string,

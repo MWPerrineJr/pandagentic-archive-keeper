@@ -9,6 +9,7 @@ import {
   clearExpiredChatbotRateLimits,
   consumeChatbotRateLimit,
   extractChatbotOutput,
+  removeGeneratedEmailAddresses,
   type ChatbotRateLimitEntry,
 } from "./chatbot";
 
@@ -42,6 +43,17 @@ test("OpenAI response parsing extracts output text and refusals without assuming
   );
   assert.equal(extractChatbotOutput({ output: [{ type: "reasoning" }] }), null);
   assert.equal(extractChatbotOutput(null), null);
+});
+
+test("generated email addresses are replaced by the fixed email-link instruction", () => {
+  assert.equal(
+    removeGeneratedEmailAddresses("Write to person@example.com for details."),
+    "Write to the email link below for details.",
+  );
+  assert.equal(
+    removeGeneratedEmailAddresses("No email address included."),
+    "No email address included.",
+  );
 });
 
 test("chatbot rate limit blocks requests after the configured window quota and resets", () => {

@@ -8,6 +8,7 @@ import {
   clearExpiredChatbotRateLimits,
   consumeChatbotRateLimit,
   extractChatbotOutput,
+  removeGeneratedEmailAddresses,
   type ChatbotRateLimitEntry,
 } from "./chatbot";
 
@@ -66,7 +67,8 @@ export const sendChatbotMessage = createServerFn({ method: "POST" })
 
       if (!response.ok) return { ok: false as const, reason: "unavailable" as const };
       const payload = (await response.json()) as OpenAIChatResponse;
-      const answer = extractChatbotOutput(payload);
+      const rawAnswer = extractChatbotOutput(payload);
+      const answer = rawAnswer ? removeGeneratedEmailAddresses(rawAnswer) : null;
       if (!answer) return { ok: false as const, reason: "unavailable" as const };
 
       return {
