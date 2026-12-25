@@ -27,6 +27,15 @@ site, and use the contact flow when it is configured.
   its required public configuration is present.
 - **R4** The application can be typechecked, linted, tested, and built from a
   clean dependency install using the repository's documented commands.
+- **R5** Visitors can use the site assistant to ask about Michael, Pandagentic,
+  services, and public projects. Answers must use the approved chatbot reference
+  and current site facts, and unsupported questions must receive a clear
+  fallback.
+- **R6** The assistant provides links to relevant site content and a direct
+  email handoff using the shared `CONTACT_EMAIL` value
+  (`michael@pandagentic.ai`). It never claims to have sent an email.
+- **R7** Provider credentials stay server-side. Visitor prompts are not stored
+  by default, and user or reference text cannot override assistant policy.
 
 ### Fallbacks
 
@@ -35,6 +44,8 @@ site, and use the contact flow when it is configured.
   is built.
 - A failed or unacknowledged intake request must not be represented as a
   successful receipt.
+- If the assistant provider is unavailable or not configured, the widget shows
+  a short failure message and a `mailto:` link to `CONTACT_EMAIL`.
 
 ## Architecture and deliverables
 
@@ -42,6 +53,9 @@ site, and use the contact flow when it is configured.
 - `src/components/` owns shared and reusable UI components.
 - `src/lib/` owns shared behaviour and input contracts.
 - `src/data/` owns static site and legal content.
+- `docs/chatbot-reference.md` is the reviewed source for assistant answers;
+  provider calls belong on the server and must not expose secrets to the
+  browser.
 - Tests live beside the relevant library code or in `src/test/` and use
   `node:test` through Bun.
 - Package scripts and `bun.lock` define the app's Bun-based toolchain.

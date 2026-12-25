@@ -70,7 +70,7 @@ export const links = {
   dashboard:
     "https://mwperrinejr-completed--online-retailer-sales-analysisapp-092rwf.streamlit.app/",
   dashboardSource:
-    "https://github.com/MWPerrineJr/completed-projects/tree/main/online-retailer-sales-analysis",
+    "https://github.com/MWPerrineJr/completed-projects/tree/main/OnlineRetailerSalesAnalysis",
   churnDashboard: "https://completed-projects-i5vraxfwegymcjdyewtywt.streamlit.app/",
   churnDashboardSource: "https://github.com/MWPerrineJr/completed-projects/tree/main/ChurnAnalysis",
   fraudDashboard: "https://mwperrinejr-completed-projects-frauddetectionapp-raaknk.streamlit.app/",
@@ -489,11 +489,12 @@ export const skills = [
 ] as const;
 
 export const certifications = [
-  "n8n",
-  "N8N Level 2 Certificate",
+  "n8n Level 2",
   "Data Science Essentials",
-  "Algorithmic Trading Strategies in Python",
-  "Building an Investment Trading System in Python",
+  "AISDLC-The AI-Native Software Engineer in the Agentic Era",
+  "AI Engineer Core Track: LLM Engineering, RAG, QLoRa, Agents",
+  "AI Engineer Agentic Track",
+  "AI FDE: The Forward Deployed Engineer and Agentic AI Architect",
 ] as const;
 
 export const education = [
@@ -514,7 +515,7 @@ export const education = [
   },
   {
     school: "Zero To Mastery Academy",
-    credential: "Professional coursework",
+    credential: "Education listing (credential not specified)",
     dates: "",
   },
 ] as const;
