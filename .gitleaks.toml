@@ -1,0 +1,13 @@
+# gitleaks config: the default rules, plus the local files git ignores.
+# Add a path here only if it's git-ignored and never committed.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Git-ignored local files"
+paths = [
+  '''(^|/)\.env$''',
+  '''(^|/)\.venv/''',
+  '''(^|/)data/''',
+  '''(^|/)\.claude/settings\.local\.json$''',
+]

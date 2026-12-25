@@ -1,0 +1,10 @@
+# Base template paths that install.sh --stack ts-bun skips. One per line; a
+# trailing / skips the whole folder. Paths are as in the template (claude/, not .claude/).
+.github/workflows/ci.yml
+evals/check_thresholds.py
+evals/thresholds.yaml
+monitoring/
+tests/
+claude/skills/r-parity/
+claude/skills/model-gate/
+claude/skills/ds-modeling-standards/

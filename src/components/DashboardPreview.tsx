@@ -97,7 +97,9 @@ function ForecastChart() {
 
   return (
     <div className="rounded-md border border-slate-200 bg-white p-3">
-      <p className="text-[11px] font-medium text-slate-700">Monthly net sales: forecast vs actual</p>
+      <p className="text-[11px] font-medium text-slate-700">
+        Monthly net sales: forecast vs actual
+      </p>
       <svg viewBox="0 0 220 110" className="mt-2 h-28 w-full" aria-hidden="true">
         <line x1="16" y1="92" x2="208" y2="92" stroke="#E5E7EB" />
         <path d={train} fill="none" stroke="#4682B4" strokeWidth="2.4" />
@@ -130,7 +132,15 @@ function BoxPlotChart() {
         <rect x="58" y="40" width="24" height="28" fill="#636EFA" opacity="0.35" stroke="#636EFA" />
         <line x1="58" y1="54" x2="82" y2="54" stroke="#636EFA" strokeWidth="2" />
         <line x1="150" y1="22" x2="150" y2="88" stroke="#EF553B" strokeWidth="2" />
-        <rect x="138" y="36" width="24" height="32" fill="#EF553B" opacity="0.35" stroke="#EF553B" />
+        <rect
+          x="138"
+          y="36"
+          width="24"
+          height="32"
+          fill="#EF553B"
+          opacity="0.35"
+          stroke="#EF553B"
+        />
         <line x1="138" y1="52" x2="162" y2="52" stroke="#EF553B" strokeWidth="2" />
         <text x="70" y="104" textAnchor="middle" fontSize="9" fill="#64748B">
           Female
@@ -240,7 +250,14 @@ function FraudRateBars() {
           const x = 32 + index * 36;
           return (
             <g key={bar.label}>
-              <rect x={x} y={88 - bar.value} width="22" height={bar.value} fill={bar.color} rx="2" />
+              <rect
+                x={x}
+                y={88 - bar.value}
+                width="22"
+                height={bar.value}
+                fill={bar.color}
+                rx="2"
+              />
             </g>
           );
         })}
@@ -274,7 +291,9 @@ function PriceLines() {
 
   return (
     <div className="rounded-md border border-slate-200 bg-white p-3">
-      <p className="text-[11px] font-medium text-slate-700">Growth of $1 at the start of the window</p>
+      <p className="text-[11px] font-medium text-slate-700">
+        Growth of $1 at the start of the window
+      </p>
       <svg viewBox="0 0 220 110" className="mt-2 h-28 w-full" aria-hidden="true">
         <line x1="16" y1="92" x2="208" y2="92" stroke="#E5E7EB" />
         {series.map((line) => (
@@ -308,9 +327,24 @@ function SmaChart() {
       <p className="text-[11px] font-medium text-slate-700">10-day vs 50-day SMA</p>
       <svg viewBox="0 0 220 110" className="mt-2 h-28 w-full" aria-hidden="true">
         <line x1="16" y1="92" x2="208" y2="92" stroke="#E5E7EB" />
-        <path d="M16 70 C 50 66, 80 58, 110 50 S 160 44, 204 36" fill="none" stroke="#94A3B8" strokeWidth="1.4" />
-        <path d="M16 74 C 52 68, 86 60, 118 52 S 164 46, 204 40" fill="none" stroke="#FB923C" strokeWidth="2" />
-        <path d="M16 78 C 56 72, 92 64, 124 56 S 168 50, 204 46" fill="none" stroke="#A78BFA" strokeWidth="2" />
+        <path
+          d="M16 70 C 50 66, 80 58, 110 50 S 160 44, 204 36"
+          fill="none"
+          stroke="#94A3B8"
+          strokeWidth="1.4"
+        />
+        <path
+          d="M16 74 C 52 68, 86 60, 118 52 S 164 46, 204 40"
+          fill="none"
+          stroke="#FB923C"
+          strokeWidth="2"
+        />
+        <path
+          d="M16 78 C 56 72, 92 64, 124 56 S 168 50, 204 46"
+          fill="none"
+          stroke="#A78BFA"
+          strokeWidth="2"
+        />
         <polygon points="92,48 96,56 88,56" fill="#34D399" />
         <polygon points="158,50 154,42 162,42" fill="#F87171" />
       </svg>
@@ -354,7 +388,9 @@ function FrontierChart() {
 
   return (
     <div className="rounded-md border border-slate-200 bg-white p-3">
-      <p className="text-[11px] font-medium text-slate-700">Feasible set (25,000 long-only books)</p>
+      <p className="text-[11px] font-medium text-slate-700">
+        Feasible set (25,000 long-only books)
+      </p>
       <svg viewBox="0 0 220 110" className="mt-2 h-28 w-full" aria-hidden="true">
         <line x1="24" y1="96" x2="210" y2="96" stroke="#E5E7EB" />
         <line x1="24" y1="12" x2="24" y2="96" stroke="#E5E7EB" />
@@ -369,12 +405,16 @@ function FrontierChart() {
 }
 
 function DashboardCharts({ dashboard }: { dashboard: ShowcaseDashboard }) {
-
   if (dashboard.id === "churn") {
     const creditBars = [4, 8, 14, 22, 34, 48, 62, 70, 66, 54, 40, 28, 18, 12, 8, 5, 3, 2];
     return (
       <>
-        <Histogram title="Distribution of credit scores" bars={creditBars} color="#636EFA" xLabel="Credit score" />
+        <Histogram
+          title="Distribution of credit scores"
+          bars={creditBars}
+          color="#636EFA"
+          xLabel="Credit score"
+        />
         <BoxPlotChart />
         <BalanceBars />
         <GeographyBars />
@@ -388,7 +428,12 @@ function DashboardCharts({ dashboard }: { dashboard: ShowcaseDashboard }) {
       <>
         <TypeVolumeBars />
         <FraudRateBars />
-        <Histogram title="Log(amount + 1)" bars={amountBars} color="#AB63FA" xLabel="log(amount + 1)" />
+        <Histogram
+          title="Log(amount + 1)"
+          bars={amountBars}
+          color="#AB63FA"
+          xLabel="log(amount + 1)"
+        />
         <FraudTimeChart />
       </>
     );
@@ -410,7 +455,12 @@ function DashboardCharts({ dashboard }: { dashboard: ShowcaseDashboard }) {
   const cogsBars = [6, 14, 28, 44, 58, 66, 50, 34, 24, 18, 13, 10, 8, 6, 5, 4, 3, 2];
   return (
     <>
-      <Histogram title="Distribution of sales" bars={salesBars} color="#636EFA" xLabel="Sales (EUR)" />
+      <Histogram
+        title="Distribution of sales"
+        bars={salesBars}
+        color="#636EFA"
+        xLabel="Sales (EUR)"
+      />
       <Histogram title="Distribution of COGS" bars={cogsBars} color="#EF553B" xLabel="COGS (EUR)" />
       <ScatterChart />
       <ForecastChart />
@@ -429,7 +479,9 @@ function DashboardVisual({ dashboard }: { dashboard: ShowcaseDashboard }) {
               {label}
             </div>
           ))}
-          <div className="rounded border border-slate-200 bg-white px-2 py-1.5">{dashboard.filterExtra}</div>
+          <div className="rounded border border-slate-200 bg-white px-2 py-1.5">
+            {dashboard.filterExtra}
+          </div>
           <p className="pt-1 text-[9px] text-slate-400">{dashboard.filterCaption}</p>
         </div>
       </aside>
@@ -440,15 +492,19 @@ function DashboardVisual({ dashboard }: { dashboard: ShowcaseDashboard }) {
 
         <div className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {dashboard.kpis.map((kpi) => (
-            <div key={kpi.label} className="rounded-md border border-slate-100 bg-slate-50 px-3 py-2">
+            <div
+              key={kpi.label}
+              className="rounded-md border border-slate-100 bg-slate-50 px-3 py-2"
+            >
               <p className="text-[10px] text-slate-500">{kpi.label}</p>
-              <p className="mt-0.5 text-sm font-semibold text-slate-800 sm:text-base">{kpi.value}</p>
+              <p className="mt-0.5 text-sm font-semibold text-slate-800 sm:text-base">
+                {kpi.value}
+              </p>
             </div>
           ))}
         </div>
 
         <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-b border-slate-200 text-[11px]">
-
           {dashboard.tabs.map((tab, index) => (
             <span
               key={tab}

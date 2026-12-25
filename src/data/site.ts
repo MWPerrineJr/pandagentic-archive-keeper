@@ -26,7 +26,8 @@ export const mission = {
     },
     {
       title: "Dedication",
-      description: "We stay with the work until it runs in production, not until the slide deck lands.",
+      description:
+        "We stay with the work until it runs in production, not until the slide deck lands.",
     },
     {
       title: "Clarity",
@@ -66,13 +67,15 @@ export const links = {
   github: "https://github.com/MWPerrineJr/completed-projects",
   huggingface: "https://huggingface.co/spaces/mestico01/my_twin",
   assistant: "https://mestico01-my-twin.hf.space",
-  dashboard: "https://mwperrinejr-completed--online-retailer-sales-analysisapp-092rwf.streamlit.app/",
+  dashboard:
+    "https://mwperrinejr-completed--online-retailer-sales-analysisapp-092rwf.streamlit.app/",
   dashboardSource:
     "https://github.com/MWPerrineJr/completed-projects/tree/main/online-retailer-sales-analysis",
   churnDashboard: "https://completed-projects-i5vraxfwegymcjdyewtywt.streamlit.app/",
   churnDashboardSource: "https://github.com/MWPerrineJr/completed-projects/tree/main/ChurnAnalysis",
   fraudDashboard: "https://mwperrinejr-completed-projects-frauddetectionapp-raaknk.streamlit.app/",
-  fraudDashboardSource: "https://github.com/MWPerrineJr/completed-projects/tree/main/FraudDetection",
+  fraudDashboardSource:
+    "https://github.com/MWPerrineJr/completed-projects/tree/main/FraudDetection",
   stockDashboard: "https://completed-projects-d4kxlppp8zwtqry6lpaa8h.streamlit.app/",
   stockDashboardSource: "https://github.com/MWPerrineJr/completed-projects/tree/main/StockAnalysis",
   ragApp: "https://data-science-library.streamlit.app/",
@@ -81,12 +84,12 @@ export const links = {
   standingChairDemo: "https://thestandingchair.com/demo",
 };
 
-
 export const dashboards = [
   {
     id: "sales",
     title: "Sales Analysis Dashboard",
-    subtitle: "European product orders, 2019–2020 — EDA, net-sales regressors, and monthly forecasts.",
+    subtitle:
+      "European product orders, 2019–2020 — EDA, net-sales regressors, and monthly forecasts.",
     description:
       "Filter the book, inspect distributions, score net-sales regressors, and compare monthly forecasts — then open the live app to use it.",
     href: links.dashboard,
@@ -278,11 +281,27 @@ export const rag = {
     },
   ],
   evaluation: [
-    { metric: "Hit rate @ 1", value: "0.842", note: "Correct section ranked first (57 answerable questions)" },
-    { metric: "Hit rate @ 5", value: "1.000", note: "Correct section always in the context window" },
+    {
+      metric: "Hit rate @ 1",
+      value: "0.842",
+      note: "Correct section ranked first (57 answerable questions)",
+    },
+    {
+      metric: "Hit rate @ 5",
+      value: "1.000",
+      note: "Correct section always in the context window",
+    },
     { metric: "MRR", value: "0.899", note: "Page-level chunks beat section-level (0.873)" },
-    { metric: "Refusals", value: "15 / 15", note: "Gate and LLM layer together, with 0 false refusals" },
-    { metric: "Faithfulness", value: "0.970", note: "Blind LLM-as-judge, 3 runs, randomized A/B order" },
+    {
+      metric: "Refusals",
+      value: "15 / 15",
+      note: "Gate and LLM layer together, with 0 false refusals",
+    },
+    {
+      metric: "Faithfulness",
+      value: "0.970",
+      note: "Blind LLM-as-judge, 3 runs, randomized A/B order",
+    },
   ],
   stack: ["Python", "LangChain", "OpenAI", "Supabase pgvector", "Streamlit", "pytest"],
 } as const;
@@ -376,11 +395,13 @@ export const saasProjects = [
     steps: [
       {
         title: "Publish your shop page",
-        description: "Services, prices, weekly hours, and a shareable booking link — no separate website required.",
+        description:
+          "Services, prices, weekly hours, and a shareable booking link — no separate website required.",
       },
       {
         title: "Take bookings around the clock",
-        description: "Clients pick a service, a provider, and a time that fits real hours. Double bookings are blocked.",
+        description:
+          "Clients pick a service, a provider, and a time that fits real hours. Double bookings are blocked.",
       },
       {
         title: "Get paid up front",
@@ -388,22 +409,41 @@ export const saasProjects = [
       },
       {
         title: "Automatic post-visit surveys",
-        description: "Happy clients are pointed to Google reviews; unhappy ones stay private with the shop.",
+        description:
+          "Happy clients are pointed to Google reviews; unhappy ones stay private with the shop.",
       },
       {
         title: "Feedback Intelligence",
-        description: "Each response is scored for sentiment, emotion, and urgency, with a suggested reply.",
+        description:
+          "Each response is scored for sentiment, emotion, and urgency, with a suggested reply.",
       },
       {
         title: "Business analytics",
-        description: "Revenue, bookings, peak hours, provider sales, and survey ratings — daily, weekly, or monthly.",
+        description:
+          "Revenue, bookings, peak hours, provider sales, and survey ratings — daily, weekly, or monthly.",
       },
     ],
     plans: [
-      { name: "Free", price: "$0 / month", detail: "Shop page, booking link, services, hours, and appointments." },
-      { name: "Solo", price: "$120 / month", detail: "1 provider. $1,000 / year. 1-month free trial." },
-      { name: "Team", price: "$200 / month", detail: "2 providers. $2,000 / year. 1-month free trial." },
-      { name: "Enterprise", price: "$250 / month", detail: "3 or more providers. $2,500 / year. 1-month free trial." },
+      {
+        name: "Free",
+        price: "$0 / month",
+        detail: "Shop page, booking link, services, hours, and appointments.",
+      },
+      {
+        name: "Solo",
+        price: "$120 / month",
+        detail: "1 provider. $1,000 / year. 1-month free trial.",
+      },
+      {
+        name: "Team",
+        price: "$200 / month",
+        detail: "2 providers. $2,000 / year. 1-month free trial.",
+      },
+      {
+        name: "Enterprise",
+        price: "$250 / month",
+        detail: "3 or more providers. $2,500 / year. 1-month free trial.",
+      },
     ],
   },
 ] as const;

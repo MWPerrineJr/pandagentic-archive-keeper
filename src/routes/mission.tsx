@@ -6,9 +6,17 @@ export const Route = createFileRoute("/mission")({
   head: () => ({
     meta: [
       { title: "Our Mission | Pandagentic" },
-      { name: "description", content: "Why Pandagentic exists: honest guidance, practical automation, and turning company data into lasting advantage." },
+      {
+        name: "description",
+        content:
+          "Why Pandagentic exists: honest guidance, practical automation, and turning company data into lasting advantage.",
+      },
       { property: "og:title", content: "Our Mission | Pandagentic" },
-      { property: "og:description", content: "Why Pandagentic exists: honest guidance, practical automation, and turning company data into lasting advantage." },
+      {
+        property: "og:description",
+        content:
+          "Why Pandagentic exists: honest guidance, practical automation, and turning company data into lasting advantage.",
+      },
       { property: "og:url", content: "/mission" },
     ],
     links: [{ rel: "canonical", href: "/mission" }],
@@ -34,7 +42,9 @@ function MissionPage() {
             <Card key={value.title} className="bg-section-glow">
               <CardHeader>
                 <CardTitle>{value.title}</CardTitle>
-                <CardDescription className="text-base leading-relaxed">{value.description}</CardDescription>
+                <CardDescription className="text-base leading-relaxed">
+                  {value.description}
+                </CardDescription>
               </CardHeader>
             </Card>
           ))}

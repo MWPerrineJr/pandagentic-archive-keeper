@@ -8,9 +8,17 @@ export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
       { title: "Projects | Pandagentic" },
-      { name: "description", content: "Agentic systems, n8n pipelines, consultation sprints, and SaaS builds from the Pandagentic portfolio." },
+      {
+        name: "description",
+        content:
+          "Agentic systems, n8n pipelines, consultation sprints, and SaaS builds from the Pandagentic portfolio.",
+      },
       { property: "og:title", content: "Projects | Pandagentic" },
-      { property: "og:description", content: "Agentic systems, n8n pipelines, consultation sprints, and SaaS builds from the Pandagentic portfolio." },
+      {
+        property: "og:description",
+        content:
+          "Agentic systems, n8n pipelines, consultation sprints, and SaaS builds from the Pandagentic portfolio.",
+      },
       { property: "og:url", content: "/projects" },
     ],
     links: [{ rel: "canonical", href: "/projects" }],
@@ -23,7 +31,9 @@ function ProjectsPage() {
     <div className="container py-16 lg:py-24">
       <div className="max-w-3xl">
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">Projects</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight">Work in the open, and work we do</h1>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight">
+          Work in the open, and work we do
+        </h1>
         <p className="mt-4 text-muted-foreground">
           Public builds sit next to the service work Pandagentic is set up to deliver. Named client
           case studies can be added here as they are ready to share.
@@ -34,9 +44,13 @@ function ProjectsPage() {
         {featuredProjects.map((project) => (
           <Card key={project.title} className="bg-section-glow">
             <CardHeader>
-              <p className="text-xs font-medium uppercase tracking-wider text-primary">{project.kind}</p>
+              <p className="text-xs font-medium uppercase tracking-wider text-primary">
+                {project.kind}
+              </p>
               <CardTitle className="mt-2">{project.title}</CardTitle>
-              <CardDescription className="text-base leading-relaxed">{project.description}</CardDescription>
+              <CardDescription className="text-base leading-relaxed">
+                {project.description}
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <Button asChild variant="outline">
@@ -55,7 +69,9 @@ function ProjectsPage() {
           <Card key={project.title}>
             <CardHeader>
               <CardTitle className="text-lg">{project.title}</CardTitle>
-              <CardDescription className="text-base leading-relaxed">{project.description}</CardDescription>
+              <CardDescription className="text-base leading-relaxed">
+                {project.description}
+              </CardDescription>
             </CardHeader>
           </Card>
         ))}

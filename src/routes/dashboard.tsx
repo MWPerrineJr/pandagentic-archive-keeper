@@ -9,9 +9,17 @@ export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
       { title: "Live Dashboards | Pandagentic" },
-      { name: "description", content: "Public Streamlit dashboards for sales forecasting, churn, and fraud detection built by Pandagentic." },
+      {
+        name: "description",
+        content:
+          "Public Streamlit dashboards for sales forecasting, churn, and fraud detection built by Pandagentic.",
+      },
       { property: "og:title", content: "Live Dashboards | Pandagentic" },
-      { property: "og:description", content: "Public Streamlit dashboards for sales forecasting, churn, and fraud detection built by Pandagentic." },
+      {
+        property: "og:description",
+        content:
+          "Public Streamlit dashboards for sales forecasting, churn, and fraud detection built by Pandagentic.",
+      },
       { property: "og:url", content: "/dashboard" },
     ],
     links: [{ rel: "canonical", href: "/dashboard" }],
@@ -26,8 +34,8 @@ function DashboardPage() {
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">Dashboard</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight">Live dashboards</h1>
         <p className="mt-4 text-muted-foreground">
-          Four public Streamlit apps from completed data-science work. Sales, churn, fraud detection,
-          and stock analysis sit in that order below.
+          Four public Streamlit apps from completed data-science work. Sales, churn, fraud
+          detection, and stock analysis sit in that order below.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
