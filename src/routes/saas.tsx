@@ -37,8 +37,8 @@ function SaaS() {
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">SaaS</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight">SaaS applications</h1>
         <p className="mt-4 text-muted-foreground">
-          Custom software around a real workflow. The first public product is a booking marketplace for
-          beauty and wellness shops.
+          Custom software around a real workflow. The first public product is a booking marketplace
+          for beauty and wellness shops.
         </p>
       </div>
 
@@ -78,9 +78,13 @@ function SaaS() {
         {product.steps.map((step, index) => (
           <Card key={step.title} className="bg-section-glow">
             <CardHeader>
-              <p className="text-xs font-medium uppercase tracking-wider text-primary">Step {index + 1}</p>
+              <p className="text-xs font-medium uppercase tracking-wider text-primary">
+                Step {index + 1}
+              </p>
               <CardTitle className="text-lg">{step.title}</CardTitle>
-              <CardDescription className="text-base leading-relaxed">{step.description}</CardDescription>
+              <CardDescription className="text-base leading-relaxed">
+                {step.description}
+              </CardDescription>
             </CardHeader>
           </Card>
         ))}

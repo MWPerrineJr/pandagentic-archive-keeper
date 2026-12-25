@@ -6,9 +6,17 @@ export const Route = createFileRoute("/experience")({
   head: () => ({
     meta: [
       { title: "Experience | Pandagentic" },
-      { name: "description", content: "Career history behind Pandagentic: financial services, operations, and applied data science work." },
+      {
+        name: "description",
+        content:
+          "Career history behind Pandagentic: financial services, operations, and applied data science work.",
+      },
       { property: "og:title", content: "Experience | Pandagentic" },
-      { property: "og:description", content: "Career history behind Pandagentic: financial services, operations, and applied data science work." },
+      {
+        property: "og:description",
+        content:
+          "Career history behind Pandagentic: financial services, operations, and applied data science work.",
+      },
       { property: "og:url", content: "/experience" },
     ],
     links: [{ rel: "canonical", href: "/experience" }],
@@ -23,8 +31,8 @@ function ExperiencePage() {
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">Experience</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight">Career history</h1>
         <p className="mt-4 text-muted-foreground">
-          Financial services, operations, and data work that now sits underneath Pandagentic. Fidelity
-          and earlier roles stay on the record; the company is the next chapter.
+          Financial services, operations, and data work that now sits underneath Pandagentic.
+          Fidelity and earlier roles stay on the record; the company is the next chapter.
         </p>
       </div>
 

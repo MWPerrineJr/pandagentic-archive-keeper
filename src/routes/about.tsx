@@ -8,9 +8,17 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About Michael Perrine | Pandagentic" },
-      { name: "description", content: "Meet Michael Perrine, founder of Pandagentic: financial services background, MS in Data Science, and hands-on agentic AI work." },
+      {
+        name: "description",
+        content:
+          "Meet Michael Perrine, founder of Pandagentic: financial services background, MS in Data Science, and hands-on agentic AI work.",
+      },
       { property: "og:title", content: "About Michael Perrine | Pandagentic" },
-      { property: "og:description", content: "Meet Michael Perrine, founder of Pandagentic: financial services background, MS in Data Science, and hands-on agentic AI work." },
+      {
+        property: "og:description",
+        content:
+          "Meet Michael Perrine, founder of Pandagentic: financial services background, MS in Data Science, and hands-on agentic AI work.",
+      },
       { property: "og:url", content: "/about" },
     ],
     links: [{ rel: "canonical", href: "/about" }],
@@ -39,13 +47,22 @@ function AboutPage() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-4 text-sm">
-            <a className="inline-flex items-center gap-1 text-primary hover:underline" href={links.linkedin}>
+            <a
+              className="inline-flex items-center gap-1 text-primary hover:underline"
+              href={links.linkedin}
+            >
               LinkedIn <ExternalLink className="h-3.5 w-3.5" />
             </a>
-            <a className="inline-flex items-center gap-1 text-primary hover:underline" href={links.github}>
+            <a
+              className="inline-flex items-center gap-1 text-primary hover:underline"
+              href={links.github}
+            >
               GitHub <ExternalLink className="h-3.5 w-3.5" />
             </a>
-            <a className="inline-flex items-center gap-1 text-primary hover:underline" href={links.huggingface}>
+            <a
+              className="inline-flex items-center gap-1 text-primary hover:underline"
+              href={links.huggingface}
+            >
               Hugging Face <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>

@@ -1,0 +1,49 @@
+# Runs on every push to any branch: gitleaks first, so a leaked secret fails the
+# run straight away, then scripts/check.sh. Uses no secrets.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # every commit on every branch, for the history scan
+
+      - name: Install gitleaks
+        run: |
+          cd "$RUNNER_TEMP"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "$base/$tarball"
+          curl -sSfL "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt" | grep " $tarball\$" | sha256sum --check
+          tar -xzf "$tarball" gitleaks
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: gitleaks (history)
+        run: gitleaks git --log-opts="--all" --no-banner --redact
+
+      # setup-uv has no major version tags, so pin its full latest release.
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: latest
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # Uncomment for projects with R tests:
+      # - uses: r-lib/actions/setup-r@v2
+      # - uses: r-lib/actions/setup-renv@v2
+
+      - name: scripts/check.sh
+        run: scripts/check.sh

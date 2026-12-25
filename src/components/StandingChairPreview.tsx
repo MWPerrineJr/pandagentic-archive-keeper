@@ -17,7 +17,9 @@ function MarketplaceVisual() {
           <span>Provider</span>
           <span>Owner</span>
         </div>
-        <span className="rounded-full bg-emerald-700 px-3 py-1 text-[11px] font-medium text-white">Book Now</span>
+        <span className="rounded-full bg-emerald-700 px-3 py-1 text-[11px] font-medium text-white">
+          Book Now
+        </span>
       </div>
 
       <div className="px-4 py-5 sm:px-6">
@@ -51,7 +53,10 @@ function MarketplaceVisual() {
             { name: "Lumen Nails", service: "Gel set · 75 min", slot: "Tomorrow 11:00 AM" },
             { name: "Cedar Spa", service: "Deep tissue · 60 min", slot: "Fri 4:15 PM" },
           ].map((shop) => (
-            <div key={shop.name} className="rounded-xl border border-stone-200 bg-white p-3 shadow-sm">
+            <div
+              key={shop.name}
+              className="rounded-xl border border-stone-200 bg-white p-3 shadow-sm"
+            >
               <div className="h-16 rounded-lg bg-gradient-to-br from-emerald-100 via-stone-100 to-amber-100" />
               <p className="mt-2 text-sm font-semibold">{shop.name}</p>
               <p className="text-[11px] text-slate-500">{shop.service}</p>
@@ -64,18 +69,20 @@ function MarketplaceVisual() {
           <div>
             <p className="text-[11px] font-medium text-slate-500">Choose a time</p>
             <div className="mt-2 grid grid-cols-4 gap-1.5 text-center text-[10px]">
-              {["9:00", "9:45", "11:00", "1:15", "2:30", "4:00", "5:20", "6:10"].map((slot, index) => (
-                <span
-                  key={slot}
-                  className={
-                    index === 4
-                      ? "rounded-md bg-emerald-700 px-1 py-1.5 font-medium text-white"
-                      : "rounded-md border border-stone-200 px-1 py-1.5 text-slate-600"
-                  }
-                >
-                  {slot}
-                </span>
-              ))}
+              {["9:00", "9:45", "11:00", "1:15", "2:30", "4:00", "5:20", "6:10"].map(
+                (slot, index) => (
+                  <span
+                    key={slot}
+                    className={
+                      index === 4
+                        ? "rounded-md bg-emerald-700 px-1 py-1.5 font-medium text-white"
+                        : "rounded-md border border-stone-200 px-1 py-1.5 text-slate-600"
+                    }
+                  >
+                    {slot}
+                  </span>
+                ),
+              )}
             </div>
           </div>
           <div className="rounded-lg bg-stone-50 p-3">

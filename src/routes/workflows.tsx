@@ -51,9 +51,9 @@ function Workflows() {
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">Workflows</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight">Autonomous workflows</h1>
         <p className="mt-4 text-muted-foreground">
-          n8n automations that move work without a human copy-paste step. Document translation is the
-          live app. The rest are high-value patterns built the same way: a real trigger, AI where it
-          earns its keep, and an output in the tools the team already pays for.
+          n8n automations that move work without a human copy-paste step. Document translation is
+          the live app. The rest are high-value patterns built the same way: a real trigger, AI
+          where it earns its keep, and an output in the tools the team already pays for.
         </p>
       </div>
 
@@ -71,7 +71,9 @@ function Workflows() {
                   </span>
                 </div>
                 <CardTitle className="mt-2 text-xl">{workflow.title}</CardTitle>
-                <CardDescription className="text-base leading-relaxed">{workflow.description}</CardDescription>
+                <CardDescription className="text-base leading-relaxed">
+                  {workflow.description}
+                </CardDescription>
               </CardHeader>
               <CardContent>
                 <NodePath nodes={workflow.nodes} />
@@ -82,7 +84,9 @@ function Workflows() {
       </ol>
 
       <div className="mt-16 overflow-hidden rounded-2xl border border-primary/25 bg-cta-glow p-8 shadow-glow md:p-12">
-        <h2 className="text-2xl font-semibold tracking-tight">Need a flow that is still stuck in inboxes?</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Need a flow that is still stuck in inboxes?
+        </h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           Document translation is the working example. The other patterns are where we usually start
           next. If the work is different, we map the trigger, the decision, and the system of record

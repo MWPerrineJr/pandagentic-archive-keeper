@@ -10,9 +10,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Pandagentic | AI Consultation, Agents, and Automation" },
-      { name: "description", content: "Pandagentic helps businesses adopt agentic AI, n8n workflow automation, and custom SaaS applications that ship to production." },
+      {
+        name: "description",
+        content:
+          "Pandagentic helps businesses adopt agentic AI, n8n workflow automation, and custom SaaS applications that ship to production.",
+      },
       { property: "og:title", content: "Pandagentic | AI Consultation, Agents, and Automation" },
-      { property: "og:description", content: "Pandagentic helps businesses adopt agentic AI, n8n workflow automation, and custom SaaS applications that ship to production." },
+      {
+        property: "og:description",
+        content:
+          "Pandagentic helps businesses adopt agentic AI, n8n workflow automation, and custom SaaS applications that ship to production.",
+      },
       { property: "og:url", content: "/" },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -45,7 +53,9 @@ function HomePage() {
               <span className="text-gradient">{company.name}</span>
             </h1>
             <p className="mt-5 text-lg text-muted-foreground sm:text-xl">{company.tagline}</p>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{company.description}</p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              {company.description}
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link to="/contact">
@@ -76,7 +86,8 @@ function HomePage() {
         <div className="max-w-2xl">
           <h2 className="text-3xl font-semibold tracking-tight">What we do</h2>
           <p className="mt-3 text-muted-foreground">
-            Four focused offerings. Each one is meant to land in production, not a proof-of-concept folder.
+            Four focused offerings. Each one is meant to land in production, not a proof-of-concept
+            folder.
           </p>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
@@ -120,8 +131,8 @@ function HomePage() {
             Ready to put agents and automation on real work?
           </h2>
           <p className="mt-4 max-w-2xl text-muted-foreground">
-            Tell us about the process that is still held together with inboxes and spreadsheets. We will
-            come back with a clear next step.
+            Tell us about the process that is still held together with inboxes and spreadsheets. We
+            will come back with a clear next step.
           </p>
           <Button asChild size="lg" className="mt-8">
             <Link to="/contact">
