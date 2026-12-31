@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { type FormEvent, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { ExternalLink, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,6 +22,9 @@ import {
   responseMessage,
   type IntakeAttempt,
 } from "@/lib/contact-intake";
+// TEMPORARY preview-only intake test: remove these two imports and the block marked below.
+import { previewIntakeHost, type PreviewIntake } from "@/lib/preview-intake";
+import { getPreviewIntake } from "@/lib/preview-intake.functions";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -64,7 +68,22 @@ function ContactPage() {
   const [received, setReceived] = useState(false);
   const attempt = useRef<IntakeAttempt | null>(null);
   const sending = useRef(false);
-  const config = intakeConfig(import.meta.env);
+  // TEMPORARY preview-only intake test: asks the server only on the one approved hostname.
+  const loadPreview = useServerFn(getPreviewIntake);
+  const [preview, setPreview] = useState<PreviewIntake | null>(null);
+  useEffect(() => {
+    if (window.location.hostname !== previewIntakeHost) return;
+    let active = true;
+    loadPreview()
+      .then((value) => {
+        if (active) setPreview(value);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [loadPreview]);
+  const config = preview ? { ...preview, enabled: true } : intakeConfig(import.meta.env);
   const selectClass =
     "flex h-9 w-full rounded-md border border-input bg-card px-3 py-1 text-base shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm";
 

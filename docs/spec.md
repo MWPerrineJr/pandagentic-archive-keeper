@@ -40,6 +40,12 @@ site, and use the contact flow when it is configured.
 ### Fallbacks
 
 - Missing contact configuration leaves intake disabled.
+- Temporary: for one controlled test, Contact may take its public intake
+  configuration from preview-only project settings (`INTAKE_PREVIEW_ENABLED`,
+  `INTAKE_PREVIEW_PUBLISHABLE_KEY`, `INTAKE_PREVIEW_TURNSTILE_SITE_KEY`), and
+  only on the exact hostname
+  `id-preview--d5965623-a88c-4688-bf34-431959c88df5.lovable.app`. Any missing
+  setting or any other hostname leaves intake disabled.
 - Invalid contact input is rejected by the client-side schema before a request
   is built.
 - A failed or unacknowledged intake request must not be represented as a
